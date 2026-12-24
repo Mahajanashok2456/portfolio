@@ -31,14 +31,14 @@ const Footer = dynamic(() => import('@/components/Footer'), {
 });
 const Chatbot = dynamic(() => import('@/components/Chatbot'), { ssr: false });
 
-export default function HomeClient() {
+export default function HomeClient({ initialClients }) {
   return (
     <main className="min-h-screen selection:bg-black selection:text-white bg-white overflow-x-hidden">
       <Navbar />
 
       <div className="relative z-10">
         <Hero />
-        <Clients />
+        <Clients initialClients={initialClients} />
         <Projects />
         <Testimonials />
         <ValidatedExpertise />

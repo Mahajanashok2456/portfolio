@@ -1,4 +1,7 @@
 import HomeClient from './page.client';
+import { getCachedClients } from '@/lib/clients-data';
+
+export const revalidate = 300;
 
 export const metadata = {
   title: 'Full Stack Developer & AI Engineer | Hyderabad',
@@ -21,6 +24,7 @@ export const metadata = {
   },
 };
 
-export default function Home() {
-  return <HomeClient />;
+export default async function Home() {
+  const initialClients = await getCachedClients();
+  return <HomeClient initialClients={initialClients} />;
 }

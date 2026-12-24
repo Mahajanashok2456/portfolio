@@ -3,7 +3,11 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
-import { FaSquareArrowUpRight, FaXmark, FaDesktop, FaArrowUpRightFromSquare } from 'react-icons/fa6';
+import { FaXmark, FaDesktop, FaArrowUpRightFromSquare } from 'react-icons/fa6';
+
+const CACHE_KEY = 'portfolio_clients_cache_v1';
+const CACHE_TTL_MS = 5 * 60 * 1000;
+let memoryClientsCache = null;
 
 const fallbackClients = [
   {
@@ -32,29 +36,71 @@ const fallbackClients = [
   }
 ];
 
-export default function Clients() {
-  const [clients, setClients] = useState([]);
-  const [loading, setLoading] = useState(true);
+function writeClientsCache(data) {
+  memoryClientsCache = { data, timestamp: Date.now() };
+  try {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(CACHE_KEY, JSON.stringify(memoryClientsCache));
+    }
+  } catch {
+    // Ignore storage quota or private mode errors
+  }
+}
+
+function readClientsCache() {
+  if (memoryClientsCache && Date.now() - memoryClientsCache.timestamp < CACHE_TTL_MS) {
+    return memoryClientsCache.data;
+  }
+  try {
+    if (typeof window !== 'undefined') {
+      const raw = window.localStorage.getItem(CACHE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.data?.length > 0 && Date.now() - parsed.timestamp < CACHE_TTL_MS) {
+          memoryClientsCache = parsed;
+          return parsed.data;
+        }
+      }
+    }
+  } catch {
+    // Ignore malformed cache
+  }
+  return null;
+}
+
+export default function Clients({ initialClients }) {
+  const hasInitial = Array.isArray(initialClients) && initialClients.length > 0;
+  const [clients, setClients] = useState(() =>
+    hasInitial ? initialClients : (memoryClientsCache?.data || fallbackClients)
+  );
   const [activeUrl, setActiveUrl] = useState(null);
 
   useEffect(() => {
+    if (hasInitial) {
+      writeClientsCache(initialClients);
+      return;
+    }
+
+    const cached = readClientsCache();
+    if (cached) {
+      Promise.resolve().then(() => setClients(cached));
+      return;
+    }
+
     const fetchClients = async () => {
       try {
         const res = await fetch('/api/clients');
         const data = await res.json();
         if (data.success && data.data && data.data.length > 0) {
           setClients(data.data);
-        } else {
-          setClients(fallbackClients);
+          writeClientsCache(data.data);
         }
       } catch (error) {
         console.error('Error fetching clients:', error);
-        setClients(fallbackClients);
       }
-      setLoading(false);
     };
     fetchClients();
-  }, []);
+  }, [hasInitial, initialClients]);
 
   const getAltText = (title) => {
       const altMap = {
@@ -69,8 +115,6 @@ export default function Clients() {
       };
       return altMap[title] || `${title} project by Mahajan Ashok freelance AI engineer`;
     };
-
-    if (loading) return null;
 
     return (
       <section id="clients" className="py-16 md:py-24 bg-white">
