@@ -9,18 +9,19 @@ export async function GET(req) {
     await connectDB();
     const { searchParams } = new URL(req.url);
     const section = searchParams.get('section');
+    const cacheHeaders = { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300' };
 
     if (section) {
-      const config = await SiteConfig.findOne({ section });
-      return NextResponse.json({ success: true, data: config?.content || null });
+      const config = await SiteConfig.findOne({ section }).lean();
+      return NextResponse.json({ success: true, data: config?.content || null }, { headers: cacheHeaders });
     }
 
-    const configs = await SiteConfig.find({});
+    const configs = await SiteConfig.find({}).lean();
     const data = configs.reduce((acc, curr) => {
       acc[curr.section] = curr.content;
       return acc;
     }, {});
-    return NextResponse.json({ success: true, data });
+    return NextResponse.json({ success: true, data }, { headers: cacheHeaders });
   } catch (error) {
     return NextResponse.json({ success: false, error: error.message }, { status: 400 });
   }

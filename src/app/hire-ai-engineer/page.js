@@ -42,12 +42,12 @@ export default function HireAIEngineer() {
                                 I build RAG systems, AI agents, and full-stack apps. Available for contract and freelance projects worldwide.
                             </p>
                             <div className="flex flex-wrap gap-6">
-                                <a href="/#contact" className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white font-bold uppercase tracking-widest hover:bg-black/80 transition-colors text-sm">
+                                <Link href="/#contact" className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white font-bold uppercase tracking-widest hover:bg-black/80 transition-colors text-sm">
                                     Book a Call <FaArrowRight />
-                                </a>
-                                <a href="/#projects" className="inline-flex items-center gap-3 px-10 py-5 border border-black/10 text-black font-bold uppercase tracking-widest hover:border-black transition-colors text-sm">
+                                </Link>
+                                <Link href="/#projects" className="inline-flex items-center gap-3 px-10 py-5 border border-black/10 text-black font-bold uppercase tracking-widest hover:border-black transition-colors text-sm">
                                     View Portfolio
-                                </a>
+                                </Link>
                             </div>
                         </motion.div>
                         <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2 }} className="relative hidden lg:block">
@@ -95,9 +95,9 @@ export default function HireAIEngineer() {
                 <div className="max-w-[1000px] mx-auto">
                     <h2 className="text-4xl md:text-8xl font-black tracking-tighter uppercase mb-10">Let&apos;s Build<br /><span className="text-black/10">Something Great</span></h2>
                     <p className="text-black/60 mb-16 text-xl md:text-2xl max-w-2xl mx-auto">Available for contract, freelance, and consulting projects worldwide.</p>
-                    <a href="/#contact" className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white font-bold uppercase tracking-widest hover:bg-black/80 transition-colors text-sm">
+                    <Link href="/#contact" className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white font-bold uppercase tracking-widest hover:bg-black/80 transition-colors text-sm">
                         Start a Conversation <FaArrowRight />
-                    </a>
+                    </Link>
                 </div>
             </section>
         </main>

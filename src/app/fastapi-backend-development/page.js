@@ -28,9 +28,9 @@ export default function FastAPIBackendDevelopment() {
                         <p className="text-lg md:text-2xl text-black/60 max-w-2xl leading-relaxed font-medium mb-16">
                             Scalable, async Python backends for AI applications. Building machine learning inference and high-load systems with FastAPI.
                         </p>
-                        <a href="/#contact" className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white font-bold uppercase tracking-widest hover:bg-black/80 transition-colors text-sm">
+                        <Link href="/#contact" className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white font-bold uppercase tracking-widest hover:bg-black/80 transition-colors text-sm">
                             Hire Me <FaArrowRight />
-                        </a>
+                        </Link>
                     </motion.div>
                 </div>
             </section>
@@ -65,9 +65,9 @@ export default function FastAPIBackendDevelopment() {
                 <div className="max-w-[1000px] mx-auto">
                     <h2 className="text-4xl md:text-8xl font-black tracking-tighter uppercase mb-10">Need a Scalable<br /><span className="text-black/10">Backend?</span></h2>
                     <p className="text-black/60 mb-16 text-xl md:text-2xl max-w-2xl mx-auto">Let&apos;s architect a backend that handles your growth.</p>
-                    <a href="/#contact" className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white font-bold uppercase tracking-widest hover:bg-black/80 transition-colors text-sm">
+                    <Link href="/#contact" className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white font-bold uppercase tracking-widest hover:bg-black/80 transition-colors text-sm">
                         Book a Strategy Call <FaArrowRight />
-                    </a>
+                    </Link>
                 </div>
             </section>
         </main>

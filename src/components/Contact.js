@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaWhatsapp } from 'react-icons/fa6';
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });

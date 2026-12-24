@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { FaInstagram, FaGithub, FaLinkedin } from 'react-icons/fa6';
+import { FaGithub, FaLinkedin } from 'react-icons/fa6';
 
 export default function Footer() {
     return (
@@ -26,8 +26,8 @@ export default function Footer() {
                 </div>
 
                 <div className="flex justify-center gap-12 mb-24">
-                    <a href="https://github.com/Mahajanashok2456" target="_blank" rel="noopener noreferrer" className="text-black/20 hover:text-black transition-colors text-2xl"><FaGithub /></a>
-                    <a href="https://www.linkedin.com/in/mahajanashok78/" target="_blank" rel="noopener noreferrer" className="text-black/20 hover:text-black transition-colors text-2xl"><FaLinkedin /></a>
+                    <a href="https://github.com/Mahajanashok2456" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" className="text-black/20 hover:text-black transition-colors text-2xl"><FaGithub /></a>
+                    <a href="https://www.linkedin.com/in/mahajanashok78/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" className="text-black/20 hover:text-black transition-colors text-2xl"><FaLinkedin /></a>
                 </div>
 
                 <p className="text-[0.6rem] text-black/20 font-bold uppercase tracking-[0.5em]">

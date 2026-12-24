@@ -1,6 +1,4 @@
 'use client';
-import { motion } from 'framer-motion';
-import CurvedLoop from './CurvedLoop';
 import { useEffect, useState } from 'react';
 
 export default function About() {

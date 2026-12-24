@@ -2,7 +2,43 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import * as LucideIcons from 'lucide-react';
+import {
+  Cpu,
+  Layers,
+  Database,
+  Code2,
+  Server,
+  Brain,
+  Cloud,
+  Terminal,
+  Sparkles,
+  Globe,
+  Shield,
+  Zap,
+  Wrench,
+  GitBranch,
+  Bot,
+  Workflow,
+} from 'lucide-react';
+
+const iconMap = {
+  Cpu,
+  Layers,
+  Database,
+  Code2,
+  Server,
+  Brain,
+  Cloud,
+  Terminal,
+  Sparkles,
+  Globe,
+  Shield,
+  Zap,
+  Wrench,
+  GitBranch,
+  Bot,
+  Workflow,
+};
 
 const fallbackSkills = [
   {
@@ -54,7 +90,7 @@ export default function Skills() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 md:gap-16 mt-16">
           {skills.map((skill, index) => {
-            const Icon = LucideIcons[skill.iconName] || LucideIcons.Cpu;
+            const Icon = iconMap[skill.iconName] || Cpu;
             return (
               <motion.div
                 key={index}

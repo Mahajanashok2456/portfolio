@@ -1,8 +1,6 @@
 import { Outfit } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import ScrollObserver from "@/components/ScrollObserver";
-import { Providers } from "@/components/Providers";
 import SchemaMarkup from "@/components/SchemaMarkup";
 
 const outfit = Outfit({
@@ -35,9 +33,6 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <head>
-        <link rel="icon" href="/favicon.ico" />
-      </head>
       <Script
         src="https://www.googletagmanager.com/gtag/js?id=G-JZ84LL1J03"
         strategy="afterInteractive"
@@ -59,11 +54,8 @@ export default function RootLayout({ children }) {
           })(window, document, "clarity", "script", "xm6pdi9yfl");
         `}
       </Script>
-      <body className={`${outfit.className} antialiased bg-dark text-light`} suppressHydrationWarning={true}>
-        <Providers>
-          <ScrollObserver />
-          {children}
-        </Providers>
+      <body className={`${outfit.className} antialiased bg-white text-black`} suppressHydrationWarning={true}>
+        {children}
         <SchemaMarkup />
       </body>
     </html>

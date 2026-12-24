@@ -94,9 +94,9 @@ export default function WebDevelopmentHyderabadPage() {
                 </section>
 
                 <section className="mb-24">
-                    <h2 className="text-3xl md:text-4xl font-black mb-12">Let's Build Your Website</h2>
+                    <h2 className="text-3xl md:text-4xl font-black mb-12">Let&apos;s Build Your Website</h2>
                     <p className="text-xl text-gray-600 mb-8">
-                        Ready to get started? Let's discuss your project.
+                        Ready to get started? Let&apos;s discuss your project.
                     </p>
                     <Link
                         href="/contact"

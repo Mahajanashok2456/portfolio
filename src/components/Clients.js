@@ -97,19 +97,16 @@ export default function Clients() {
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       />
                     </div>
-                ) : client.link && client.link !== '#' ? (
-                  <div className="absolute inset-0 pointer-events-none transition-all duration-700 scale-[0.25] origin-top-left w-[400%] h-[400%]">
-                    <iframe
-                      src={client.link}
-                      className="w-full h-full border-none"
-                      title={client.title}
-                      loading="lazy"
-                      scrolling="no"
-                    />
-                  </div>
                 ) : (
-                  <div className="absolute inset-0 flex items-center justify-center bg-gray-100 text-black/10 font-black text-4xl uppercase tracking-tighter">
-                    {client.title}
+                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-100 px-6 text-center">
+                    <span className="text-black/15 font-black text-2xl md:text-3xl uppercase tracking-tighter">
+                      {client.title}
+                    </span>
+                    {client.link && client.link !== '#' && (
+                      <span className="mt-2 text-[0.6rem] font-bold uppercase tracking-widest text-black/30">
+                        {client.link.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                      </span>
+                    )}
                   </div>
                 )}
                 

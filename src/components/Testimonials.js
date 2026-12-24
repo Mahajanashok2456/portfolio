@@ -85,38 +85,21 @@ export default function Testimonials() {
                   </div>
 
                   <p className="text-lg font-medium text-black/80 leading-relaxed italic mb-8">
-                    "{item.feedback}"
+                    &ldquo;{item.feedback}&rdquo;
                   </p>
                 </div>
 
                 <div className="border-t border-black/5 pt-6">
                   <h3 className="font-black uppercase tracking-tight text-sm mb-3">{item.name}</h3>
                   {liveUrl && (
-                    <div className="space-y-4">
-                      <a 
-                        href={liveUrl} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="text-[10px] font-bold text-black/40 uppercase tracking-widest hover:text-black transition-colors flex items-center gap-2 mb-4"
-                      >
-                        View Live Website <FaExternalLinkAlt size={8} />
-                      </a>
-                      
-                      {/* Live Preview Iframe */}
-                      <div className="relative w-full aspect-video rounded-lg overflow-hidden border border-black/5 bg-gray-100 group/preview">
-                        <iframe 
-                          src={liveUrl} 
-                          className="w-[200%] h-[200%] scale-50 origin-top-left pointer-events-none opacity-60 group-hover/preview:opacity-100 transition-opacity"
-                          title={`Preview of ${item.name}'s project`}
-                          loading="lazy"
-                        />
-                        <div className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover/preview:bg-black/20 transition-all">
-                          <span className="bg-white text-black text-[8px] font-black uppercase tracking-widest px-3 py-2 rounded shadow-xl opacity-0 group-hover/preview:opacity-100 transition-all translate-y-2 group-hover/preview:translate-y-0">
-                            Visit Site
-                          </span>
-                        </div>
-                      </div>
-                    </div>
+                    <a 
+                      href={liveUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-[10px] font-bold text-black/40 uppercase tracking-widest hover:text-black transition-colors"
+                    >
+                      View Live Website <FaExternalLinkAlt size={8} />
+                    </a>
                   )}
                 </div>
               </motion.div>

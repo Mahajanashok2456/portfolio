@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaInstagram, FaGithub, FaLinkedin, FaBars, FaXmark } from 'react-icons/fa6';
+import { FaGithub, FaLinkedin, FaBars, FaXmark } from 'react-icons/fa6';
 import { clsx } from 'clsx';
 
 const navItems = [
@@ -25,7 +25,7 @@ export default function Navbar() {
         const handleScroll = () => {
             setScrolled(window.scrollY > 20);
         };
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
@@ -68,8 +68,8 @@ export default function Navbar() {
 
                     <div className="flex items-center gap-6 text-black border-l border-black/10 pl-6 ml-6">
                         <div className="flex items-center gap-5">
-                            <a href="https://github.com/Mahajanashok2456" target="_blank" rel="noopener noreferrer" className="hover:text-black/60 transition-colors text-lg"><FaGithub /></a>
-                            <a href="https://www.linkedin.com/in/mahajanashok78/" target="_blank" rel="noopener noreferrer" className="hover:text-black/60 transition-colors text-lg"><FaLinkedin /></a>
+                            <a href="https://github.com/Mahajanashok2456" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" className="hover:text-black/60 transition-colors text-lg"><FaGithub /></a>
+                            <a href="https://www.linkedin.com/in/mahajanashok78/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" className="hover:text-black/60 transition-colors text-lg"><FaLinkedin /></a>
                         </div>
                     </div>
                 </div>
@@ -78,6 +78,8 @@ export default function Navbar() {
                 <button
                     className="lg:hidden text-black text-2xl z-[1001] p-2"
                     onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                    aria-expanded={mobileMenuOpen}
                 >
                     {mobileMenuOpen ? <FaXmark /> : <FaBars />}
                 </button>

@@ -7,8 +7,11 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 export async function GET() {
   try {
     await connectDB();
-    const education = await Education.find({}).sort({ createdAt: -1 });
-    return NextResponse.json({ success: true, data: education });
+    const education = await Education.find({}).sort({ createdAt: -1 }).lean();
+    return NextResponse.json(
+      { success: true, data: education },
+      { headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300' } }
+    );
   } catch (error) {
     return NextResponse.json({ success: false, error: error.message }, { status: 400 });
   }

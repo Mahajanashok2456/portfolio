@@ -1,9 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { FaArrowRight } from 'react-icons/fa6';
 import Image from 'next/image';
-import ScrollFloat from './ScrollFloat';
 import { useEffect, useState } from 'react';
 
 const fallbackProjects = [
@@ -71,7 +69,7 @@ export default function Projects() {
             <div className="max-w-[1200px] mx-auto px-6 md:px-8">
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-8">
                     <h2 className="section-title-minimal">Personal & Open Source Projects</h2>
-                    <a href="https://github.com/Mahajanashok2456" target="_blank" className="text-xs font-bold border-b border-black pb-1 hover:opacity-60 transition-all w-fit uppercase tracking-widest mb-4">
+                    <a href="https://github.com/Mahajanashok2456" target="_blank" rel="noopener noreferrer" className="text-xs font-bold border-b border-black pb-1 hover:opacity-60 transition-all w-fit uppercase tracking-widest mb-4">
                         View GitHub Archive
                     </a>
                 </div>
@@ -98,32 +96,32 @@ export default function Projects() {
                                             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                                         />
                                     </div>
-                                ) : project.link && project.link !== '#' ? (
-                                    <div className="absolute inset-0 pointer-events-none transition-all duration-700 scale-[0.25] origin-top-left w-[400%] h-[400%]">
-                                        <iframe
-                                            src={project.link}
-                                            className="w-full h-full border-none"
-                                            title={project.title}
-                                            loading="lazy"
-                                            scrolling="no"
-                                        />
-                                    </div>
                                 ) : (
-                                    <div className="absolute inset-0 flex items-center justify-center bg-gray-100 text-black/10 font-black text-4xl uppercase tracking-tighter">
-                                        {project.title}
+                                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-100 px-6 text-center">
+                                        <span className="text-black/15 font-black text-2xl md:text-3xl uppercase tracking-tighter">
+                                            {project.title}
+                                        </span>
+                                        {project.link && project.link !== '#' && (
+                                            <span className="mt-2 text-[0.6rem] font-bold uppercase tracking-widest text-black/30">
+                                                {project.link.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                                            </span>
+                                        )}
                                     </div>
                                 )}
                                 
                                 {/* Overlay with Button */}
-                                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                    <a 
-                                        href={project.link} 
-                                        target="_blank" 
-                                        className="px-8 py-4 bg-white text-black text-xs font-bold uppercase tracking-widest hover:bg-white/90 transition-all transform translate-y-4 group-hover:translate-y-0 duration-300"
-                                    >
-                                        View Project
-                                    </a>
-                                </div>
+                                {project.link && project.link !== '#' && (
+                                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                        <a 
+                                            href={project.link} 
+                                            target="_blank" 
+                                            rel="noopener noreferrer"
+                                            className="px-8 py-4 bg-white text-black text-xs font-bold uppercase tracking-widest hover:bg-white/90 transition-all transform translate-y-4 group-hover:translate-y-0 duration-300"
+                                        >
+                                            View Project
+                                        </a>
+                                    </div>
+                                )}
                             </div>
 
                             {/* Content */}

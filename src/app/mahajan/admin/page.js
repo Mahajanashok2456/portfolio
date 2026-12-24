@@ -2,8 +2,17 @@
 
 import { useSession, signOut } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { FaPlus, FaTrash, FaEdit, FaSave, FaSignOutAlt, FaBriefcase, FaGraduationCap, FaUserTie, FaCode, FaCog, FaAddressBook, FaCommentDots, FaLink, FaCheck, FaStar } from 'react-icons/fa';
+
+const TabButton = ({ id, label, icon: Icon, activeTab, onSelect }) => (
+  <button 
+    onClick={() => onSelect(id)}
+    className={`text-[10px] font-black uppercase tracking-widest pb-2 px-4 transition-all flex items-center gap-2 whitespace-nowrap ${activeTab === id ? 'border-b-2 border-black opacity-100' : 'opacity-40 hover:opacity-100'}`}
+  >
+    <Icon size={12} /> {label}
+  </button>
+);
 
 export default function AdminDashboard() {
   const { data: session, status } = useSession();
@@ -29,16 +38,7 @@ export default function AdminDashboard() {
 
   const [editingId, setEditingId] = useState(null);
 
-  useEffect(() => {
-    if (status === 'unauthenticated') {
-      router.push('/mahajan/admin/login');
-    } else if (status === 'authenticated') {
-      fetchData();
-    }
-  }, [status, router]);
-
-  const fetchData = async () => {
-    setLoading(true);
+  const fetchData = useCallback(async () => {
     try {
       const [projectsRes, clientsRes, expRes, eduRes, skillsRes, configRes, contactsRes, testimonialsRes] = await Promise.all([
         fetch('/api/projects'),
@@ -67,7 +67,15 @@ export default function AdminDashboard() {
       console.error('Error fetching data:', error);
     }
     setLoading(false);
-  };
+  }, []);
+
+  useEffect(() => {
+    if (status === 'unauthenticated') {
+      router.push('/mahajan/admin/login');
+    } else if (status === 'authenticated') {
+      Promise.resolve().then(() => fetchData());
+    }
+  }, [status, router, fetchData]);
 
   const handleSubmit = async (e, type, form, setForm, initialForm) => {
     e.preventDefault();
@@ -223,14 +231,10 @@ export default function AdminDashboard() {
     return <div className="min-h-screen flex items-center justify-center font-bold uppercase tracking-widest">Loading Admin...</div>;
   }
 
-  const TabButton = ({ id, label, icon: Icon }) => (
-    <button 
-      onClick={() => { setActiveTab(id); setEditingId(null); }}
-      className={`text-[10px] font-black uppercase tracking-widest pb-2 px-4 transition-all flex items-center gap-2 whitespace-nowrap ${activeTab === id ? 'border-b-2 border-black opacity-100' : 'opacity-40 hover:opacity-100'}`}
-    >
-      <Icon size={12} /> {label}
-    </button>
-  );
+  const handleSelectTab = (id) => {
+    setActiveTab(id);
+    setEditingId(null);
+  };
 
   return (
     <div className="min-h-screen bg-gray-50 text-black">
@@ -252,14 +256,14 @@ export default function AdminDashboard() {
 
       <main className="max-w-6xl mx-auto p-6 md:p-12">
         <div className="flex flex-wrap gap-2 mb-12 border-b border-black/10 pb-4 overflow-x-auto">
-          <TabButton id="projects" label="Projects" icon={FaCode} />
-          <TabButton id="clients" label="Clients" icon={FaUserTie} />
-          <TabButton id="experience" label="Experience" icon={FaBriefcase} />
-          <TabButton id="education" label="Education" icon={FaGraduationCap} />
-          <TabButton id="skills" label="Skills" icon={FaCog} />
-          <TabButton id="contacts" label="Inquiries" icon={FaAddressBook} />
-          <TabButton id="testimonials" label="Reviews" icon={FaCommentDots} />
-          <TabButton id="config" label="Settings" icon={FaCog} />
+          <TabButton id="projects" label="Projects" icon={FaCode} activeTab={activeTab} onSelect={handleSelectTab} />
+          <TabButton id="clients" label="Clients" icon={FaUserTie} activeTab={activeTab} onSelect={handleSelectTab} />
+          <TabButton id="experience" label="Experience" icon={FaBriefcase} activeTab={activeTab} onSelect={handleSelectTab} />
+          <TabButton id="education" label="Education" icon={FaGraduationCap} activeTab={activeTab} onSelect={handleSelectTab} />
+          <TabButton id="skills" label="Skills" icon={FaCog} activeTab={activeTab} onSelect={handleSelectTab} />
+          <TabButton id="contacts" label="Inquiries" icon={FaAddressBook} activeTab={activeTab} onSelect={handleSelectTab} />
+          <TabButton id="testimonials" label="Reviews" icon={FaCommentDots} activeTab={activeTab} onSelect={handleSelectTab} />
+          <TabButton id="config" label="Settings" icon={FaCog} activeTab={activeTab} onSelect={handleSelectTab} />
         </div>
 
         {activeTab === 'projects' && (
@@ -420,7 +424,7 @@ export default function AdminDashboard() {
                     </div>
                     <button onClick={() => handleDelete(item._id, 'contact')} className="text-red-500 hover:scale-110 transition-transform"><FaTrash /></button>
                   </div>
-                  <p className="text-sm bg-gray-50 p-4 rounded-md border border-black/5 italic">"{item.message}"</p>
+                  <p className="text-sm bg-gray-50 p-4 rounded-md border border-black/5 italic">&ldquo;{item.message}&rdquo;</p>
                 </div>
               ))}
               {contacts.length === 0 && <p className="text-center opacity-40 py-12 font-bold uppercase tracking-widest">No inquiries yet.</p>}
@@ -527,7 +531,7 @@ export default function AdminDashboard() {
                         <button onClick={() => handleDelete(item._id, 'testimonials')} className="text-red-500 hover:scale-110 transition-transform"><FaTrash /></button>
                       </div>
                     </div>
-                    <p className="text-sm bg-gray-50 p-4 rounded-md border border-black/5 italic">"{item.feedback}"</p>
+                    <p className="text-sm bg-gray-50 p-4 rounded-md border border-black/5 italic">&ldquo;{item.feedback}&rdquo;</p>
                   </div>
                 );
               })}

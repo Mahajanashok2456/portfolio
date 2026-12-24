@@ -1,58 +1,8 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import Image from 'next/image';
-import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import RotatingText from './RotatingText';
 import { useEffect, useState } from 'react';
-
-const Lanyard = dynamic(() => import('./Lanyard'), { ssr: false });
-
-const FloatingIcons = () => {
-  const icons = [
-    { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", size: 28, delay: 0, duration: 18, x: "3%", y: "15%" },
-    { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", size: 32, delay: 2, duration: 22, x: "92%", y: "12%" },
-    { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", size: 24, delay: 4, duration: 20, x: "5%", y: "75%" },
-    { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg", size: 26, delay: 1, duration: 19, x: "93%", y: "65%" },
-    { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg", size: 24, delay: 3, duration: 21, x: "88%", y: "88%", className: "invert" },
-    { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg", size: 28, delay: 5, duration: 24, x: "4%", y: "45%" },
-    { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg", size: 30, delay: 2, duration: 26, x: "90%", y: "40%" },
-    { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg", size: 26, delay: 6, duration: 28, x: "8%", y: "90%" },
-  ];
-
-  return (
-    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none hidden lg:block">
-      {icons.map((icon, index) => (
-        <motion.div
-          key={index}
-          className={`absolute opacity-[0.12] ${icon.className || ''}`}
-          style={{ left: icon.x, top: icon.y }}
-          animate={{
-            y: [0, -25, 10, -35, 0],
-            x: [0, 15, -10, 8, 0],
-            rotate: [0, 8, -5, 6, 0],
-          }}
-          transition={{
-            duration: icon.duration,
-            repeat: Infinity,
-            repeatType: "reverse",
-            ease: "easeInOut",
-            delay: icon.delay,
-          }}
-        >
-          <div className="drop-shadow-[0_0_8px_rgba(255,255,255,0.15)]">
-            <Image
-              src={icon.src}
-              alt={`${icon.src.split('/').slice(-2, -1)[0]} logo — used by Mahajan Ashok freelance AI engineer`}
-              width={icon.size}
-              height={icon.size}
-            />
-          </div>
-        </motion.div>
-      ))}
-    </div>
-  );
-};
 
 export default function Hero() {
   const [config, setConfig] = useState(null);
@@ -81,12 +31,7 @@ export default function Hero() {
 
       <div className="max-w-[1000px] w-full mx-auto text-center z-10">
         {/* Content */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex flex-col items-center"
-        >
+        <div className="flex flex-col items-center">
           <div className="flex justify-center mb-8">
             <RotatingText
               texts={tags}
@@ -124,20 +69,20 @@ export default function Hero() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-6">
-            <a
+            <Link
               href="/projects"
               className="group relative inline-flex items-center justify-center px-10 py-5 bg-black text-white font-bold uppercase tracking-widest text-sm overflow-hidden transition-all duration-300 hover:bg-black/80"
             >
               View My Projects
-            </a>
-            <a
+            </Link>
+            <Link
               href="/contact"
               className="group relative inline-flex items-center justify-center px-10 py-5 border border-black/10 text-black font-bold uppercase tracking-widest text-sm overflow-hidden transition-all duration-300 hover:border-black"
             >
               Get In Touch
-            </a>
+            </Link>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
